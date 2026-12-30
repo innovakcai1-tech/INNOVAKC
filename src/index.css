@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Exact brand palette sampled from Innovakc_logo_480481a6.png */
+  --color-brand-dark: #2e1f36;
+  --color-brand-deep: #23172a;
+  --color-brand-accent: #a070aa;
+  --color-brand-accent-strong: #764b80;
+  --color-brand-soft: #f4eef7;
+  --color-brand-border: #e4dce7;
+  --color-brand-canvas: #f7f5f8;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f7f5f8;
+    color: #241a2a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

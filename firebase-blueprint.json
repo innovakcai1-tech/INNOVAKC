@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "Business Profile",
+      "description": "Private workspace settings, branding, AI preferences, and review links for an authenticated salon or clinic.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["business_owner", "administrator", "employee"] },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "businessType": { "type": "string", "enum": ["salon", "clinic"] },
+        "address": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "workingHours": { "type": "string", "maxLength": 80 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "assistantTone": { "type": "string", "enum": ["warm", "clinical", "concise"] },
+        "defaultGreeting": { "type": "string", "maxLength": 300 },
+        "googleReviewUrl": { "type": "string", "maxLength": 300 },
+        "thankYouMessage": { "type": "string", "maxLength": 600 },
+        "autoThankYouEnabled": { "type": "boolean" },
+        "receptionistGreeting": { "type": "string", "maxLength": 400 },
+        "receptionistTransferPhone": { "type": "string", "maxLength": 32 },
+        "receptionistVoice": { "type": "string", "maxLength": 80 },
+        "notifyNewBooking": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyCalls": { "type": "boolean" },
+        "demoSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "businessName", "businessType", "assistantTone", "demoSeeded", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled salon or clinic client booking with reminder and employee assignment.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "clientPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "service": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "practitioner": { "type": "string", "maxLength": 100 },
+        "employeeId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "startTime": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$", "maxLength": 5 },
+        "durationMin": { "type": "integer" },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["scheduled", "confirmed", "completed", "cancelled"] },
+        "reminderStatus": { "type": "string", "enum": ["pending", "queued", "sent", "skipped"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "clientName", "clientPhone", "service", "date", "startTime", "durationMin", "status", "reminderStatus", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Daily operational task for salon or clinic staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["operations", "follow-up", "inventory", "billing"] },
+        "priority": { "type": "string", "enum": ["high", "normal", "low"] },
+        "assigneeName": { "type": "string", "maxLength": 100 },
+        "dueDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "dueTime": { "type": "string", "maxLength": 5 },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "priority", "dueDate", "completed", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Private salon or clinic client record with WhatsApp opt-in preference.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 200 },
+        "preferredService": { "type": "string", "maxLength": 120 },
+        "whatsappOptIn": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "phone", "whatsappOptIn", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Salon or clinic team member with role, permissions, working hours, and absences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["business_owner", "administrator", "employee"] },
+        "specialty": { "type": "string", "maxLength": 100 },
+        "workingHours": { "type": "string", "maxLength": 80 },
+        "absenceDates": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "permissions": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "role", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "Service",
+      "description": "Bookable salon or clinic service with duration and price.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "durationMin": { "type": "integer" },
+        "price": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "durationMin", "price", "createdAt", "updatedAt"]
+    },
+    "CallLog": {
+      "title": "Call Log",
+      "description": "Incoming, AI-handled, transferred, or missed telephone call record and summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "callerPhone": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "direction": { "type": "string", "enum": ["incoming", "outgoing"] },
+        "outcome": { "type": "string", "enum": ["answered_ai", "answered_human", "transferred", "missed"] },
+        "durationSec": { "type": "integer" },
+        "summary": { "type": "string", "maxLength": 600 },
+        "language": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "callerName", "callerPhone", "direction", "outcome", "durationSec", "createdAt"]
+    },
+    "EmailDraft": {
+      "title": "Email Draft",
+      "description": "Saved email message, reply draft, or summarized inbox email.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toEmail": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "folder": { "type": "string", "enum": ["inbox", "draft", "sent", "template"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "body", "folder", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "Notification",
+      "description": "Business alert for bookings, reminders, messages, calls, or staff activity.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["appointment", "reminder", "message", "customer", "employee", "payment", "alert"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "title", "read", "createdAt"]
+    },
+    "MessageTemplate": {
+      "title": "Message Template",
+      "description": "Reusable WhatsApp or Email message template with merge placeholders.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["reminder", "confirmation", "follow-up", "rebooking", "thank-you", "cancellation", "reschedule", "custom"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "body", "createdAt", "updatedAt"]
+    },
+    "AutomationRule": {
+      "title": "Automation Rule",
+      "description": "Automated WhatsApp or Email reminder/thank-you rule triggered by booking lifecycle events.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "trigger": { "type": "string", "enum": ["booking_created", "before_24h", "before_2h", "after_completed_24h", "on_completed", "on_cancelled", "on_rescheduled"] },
+        "templateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templateName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "active": { "type": "boolean" },
+        "channel": { "type": "string", "enum": ["whatsapp_api", "whatsapp_link", "email"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "trigger", "templateId", "templateName", "active", "channel", "createdAt", "updatedAt"]
+    },
+    "MessageLog": {
+      "title": "Message Log",
+      "description": "Record of drafted, queued, or dispatched WhatsApp messages.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "recipientPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["sent", "queued", "draft", "failed"] },
+        "channel": { "type": "string", "enum": ["cloud_api", "wa_link"] },
+        "templateName": { "type": "string", "maxLength": 100 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "externalMessageId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recipientName", "recipientPhone", "body", "status", "channel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Private owner profile and salon/clinic workspace settings."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Owner-scoped daily appointments and reminder statuses."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Owner-scoped daily operational tasks."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Owner-scoped client directory containing private contact details."
+    },
+    "/users/{userId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Owner-scoped employees, roles, schedules, and absences."
+    },
+    "/users/{userId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Owner-scoped service catalog with durations and pricing."
+    },
+    "/users/{userId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "Owner-scoped AI receptionist call logs and summaries."
+    },
+    "/users/{userId}/emails/{emailId}": {
+      "schema": { "$ref": "#/entities/EmailDraft" },
+      "description": "Owner-scoped email assistant drafts, summaries, and templates."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Owner-scoped business notifications and alerts."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/MessageTemplate" },
+      "description": "Owner-scoped WhatsApp/email message templates."
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationRule" },
+      "description": "Owner-scoped automated reminder and thank-you rules."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MessageLog" },
+      "description": "Owner-scoped WhatsApp message dispatch logs."
+    }
+  }
+}

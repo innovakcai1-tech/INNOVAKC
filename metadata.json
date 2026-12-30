@@ -1,0 +1,6 @@
+{
+  "name": "INNOVAKCAI",
+  "description": "AI-powered daily schedule, task management, and automated WhatsApp communication workspace for salons and clinics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
